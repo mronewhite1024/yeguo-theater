@@ -1,22 +1,12 @@
 {
-  "id": "yeguo-theater",
-  "name": "野果剧场",
+  "id": "yeguo",
+  "name": "野果",
   "version": "1.0.1",
-  "description": "野果剧场 · 分类短剧 · 在线搜索",
+  "description": "分类短剧 · 在线搜索",
   "runtime": "js",
   "api": 1,
   "adult": true,
   "hosts": [
-    "e410db.ukbitjmg.cc",
-    "07ebe6.ukbitjmg.cc",
-    "990787.ukbitjmg.cc",
-    "b03beb.ukbitjmg.cc",
-    "076861.ukbitjmg.cc",
-    "ea62d9.ukbitjmg.cc",
-    "7ffe3d.ukbitjmg.cc",
-    "ygdj32.com",
-    "www.ygdj32.com",
-    "*.ukbitjmg.cc",
     "ygdj7.com",
     "www.ygdj7.com",
     "ygdj15.com",
@@ -27,23 +17,14 @@
     "*.buxefaex.cc",
     "*.fzchosdi.cc",
     "*.lwblvxvy.cc",
-    "*.vgbyziuz.cc"
+    "*.vgbyziuz.cc",
+    "*.wgssxzmb.cc",
+    "wgssxzmb.cc"
   ],
   "capabilities": [
     "search"
   ],
   "aliases": [
-    "yeguo-theater",
-    "野果剧场",
-    "e410db.ukbitjmg.cc",
-    "07ebe6.ukbitjmg.cc",
-    "990787.ukbitjmg.cc",
-    "b03beb.ukbitjmg.cc",
-    "ygdj32.com",
-    "076861.ukbitjmg.cc",
-    "ea62d9.ukbitjmg.cc",
-    "7ffe3d.ukbitjmg.cc",
-    "www.ygdj32.com",
     "ygdj7.com",
     "www.ygdj7.com",
     "ygdj15.com",
@@ -55,13 +36,14 @@
     "www.yeguodj.com"
   ],
   "hostSuffixes": [
-    ".ukbitjmg.cc",
     ".buxefaex.cc",
     ".fzchosdi.cc",
     ".lwblvxvy.cc",
-    ".vgbyziuz.cc"
+    ".vgbyziuz.cc",
+    ".wgssxzmb.cc",
+    "wgssxzmb.cc"
   ],
-  "baseUrl": "https://e410db.ukbitjmg.cc",
+  "baseUrl": "https://attract.vgbyziuz.cc",
   "allowEmptyCatalog": true,
   "noHostRotation": true,
   "keepDetailEpisodes": true
