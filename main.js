@@ -1,13 +1,13 @@
-const baseUrl = "https://e410db.ukbitjmg.cc";
-const transitUrl = "https://ygdj32.com";
-const backupSites = ["https://07ebe6.ukbitjmg.cc", "https://990787.ukbitjmg.cc", "https://b03beb.ukbitjmg.cc", "https://076861.ukbitjmg.cc", "https://ea62d9.ukbitjmg.cc", "https://7ffe3d.ukbitjmg.cc", "https://as.vgbyziuz.cc", "https://anyway.vgbyziuz.cc", "https://analyze.buxefaex.cc"];
-const aliases = ["yeguo-theater", "野果剧场", "e410db.ukbitjmg.cc", "07ebe6.ukbitjmg.cc", "990787.ukbitjmg.cc", "b03beb.ukbitjmg.cc", "ygdj32.com", "076861.ukbitjmg.cc", "ea62d9.ukbitjmg.cc", "7ffe3d.ukbitjmg.cc", "www.ygdj32.com", "ygdj7.com", "www.ygdj7.com", "ygdj15.com", "www.ygdj15.com", "analyze.buxefaex.cc", "attract.vgbyziuz.cc", "delta.ygrwdsgt.cc", "yeguodj.com", "www.yeguodj.com"];
-const activeSuffixes = [".ukbitjmg.cc", ".buxefaex.cc", ".fzchosdi.cc", ".lwblvxvy.cc", ".vgbyziuz.cc"];
+const baseUrl = "https://attract.vgbyziuz.cc";
+const transitUrl = "https://ygdj15.com";
+const backupSites = ["https://as.vgbyziuz.cc", "https://anyway.vgbyziuz.cc", "https://analyze.buxefaex.cc"];
+const aliases = ["yeguo", "ygdj7.com", "www.ygdj7.com", "ygdj15.com", "www.ygdj15.com", "analyze.buxefaex.cc", "attract.vgbyziuz.cc", "delta.ygrwdsgt.cc", "yeguodj.com", "www.yeguodj.com"];
+const activeSuffixes = [".buxefaex.cc", ".fzchosdi.cc", ".lwblvxvy.cc", ".vgbyziuz.cc"];
 const userAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Mobile/15E148 Safari/604.1";
 const filterFields = ["theme", "setting", "background", "time", "recommend"];
 const accessTtlMs = 60 * 60 * 1000;
-const channel = "野果剧场";
-const decodeFailure = "野果剧场接口响应校验或解码失败";
+const channel = "野果";
+const decodeFailure = "野果接口响应校验或解码失败";
 
 const numericIdPattern = /^[1-9][0-9]{0,17}$/;
 const moduleImportPattern = /import\s*\{([^{};]+)\}\s*from\s*["'`]([^"'`]+)["'`]/g;
@@ -429,7 +429,7 @@ function discoverTransitSites() {
 function validApiBase(base) {
   const address = parseAddress(base);
   if (!address || !httpAddress(base) || address.userInfo || address.query !== "" || address.fragment !== "") {
-    return { base: "", error: new Error("野果剧场页面未提供有效的接口入口") };
+    return { base: "", error: new Error("野果页面未提供有效的接口入口") };
   }
   return { base: base.replace(/\/+$/, ""), error: null };
 }
@@ -567,7 +567,7 @@ function discoverConfigurationAt(site) {
     }
   }
   if (entry === "") {
-    throw new Error("野果剧场页面未提供接口配置脚本");
+    throw new Error("野果页面未提供接口配置脚本");
   }
   const entryBody = host.fetchText({ url: entry, referer: pageUrl }).body;
   if (apiBase === "") {
@@ -613,7 +613,7 @@ function discoverConfigurationAt(site) {
     }
   }
   if (access === null) {
-    throw joinedError("野果剧场接口配置已变化，暂时无法解码，请稍后重试", lastError);
+    throw joinedError("野果接口配置已变化，暂时无法解码，请稍后重试", lastError);
   }
   if (apiBase === "") {
     throw documentBase.error;
@@ -649,7 +649,7 @@ function discoverConfiguration() {
       }
     }
   }
-  throw joinedError("野果剧场线路暂不可用，请稍后重试", lastError);
+  throw joinedError("野果线路暂不可用，请稍后重试", lastError);
 }
 
 function configuration() {
@@ -779,12 +779,12 @@ function call(route, parameters) {
     const status = mapString(payload, "status");
     if (status !== "1") {
       if (status === "-1") {
-        throw new Error("野果剧场当前内容需要站源授权");
+        throw new Error("野果当前内容需要站源授权");
       }
-      throw new Error("野果剧场请求未完成：" + (truncate(cleanText(mapString(payload, "msg")), 180) || "请稍后重试"));
+      throw new Error("野果请求未完成：" + (truncate(cleanText(mapString(payload, "msg")), 180) || "请稍后重试"));
     }
     if (!isRecord(payload.data)) {
-      throw new Error("野果剧场返回的数据格式无效");
+      throw new Error("野果返回的数据格式无效");
     }
     return payload.data;
   }
@@ -795,7 +795,7 @@ function dramaFromRow(row, site) {
   const id = mapString(row, "video_id", "id");
   const title = mapString(row, "title");
   if (!numericIdPattern.test(id) || title === "") {
-    throw new Error("野果剧场剧集资料不完整");
+    throw new Error("野果剧集资料不完整");
   }
   let episodes = 0;
   for (const key of ["episode_count", "episodes", "total_serial"]) {
@@ -852,7 +852,7 @@ function dramaFromRow(row, site) {
 
 function fetchCatalogPage(page, category, query) {
   if (page < 1 || page > 1000000 || byteLength(query) > 1024 || (category !== "" && !validCategory(category))) {
-    throw new Error("野果剧场目录查询参数无效");
+    throw new Error("野果目录查询参数无效");
   }
   let route = "/api/theater/exploreList";
   const values = { page: String(page), limit: "20" };
@@ -867,11 +867,11 @@ function fetchCatalogPage(page, category, query) {
   const data = call(route, values);
   const rows = data.list;
   if (!Array.isArray(rows) || rows.length > 500) {
-    throw new Error("野果剧场目录格式无效");
+    throw new Error("野果目录格式无效");
   }
   const actualPage = webInteger(firstPresent(data, "page", "page_num", "pageNum", "current_page", "currentPage"), 1000000);
   if (actualPage.valid && actualPage.value !== page) {
-    throw new Error("野果剧场分页信息无效，请重试");
+    throw new Error("野果分页信息无效，请重试");
   }
   const limitValue = webInteger(firstPresent(data, "limit", "page_size", "pageSize", "per_page", "perPage"), 500);
   let limit = limitValue.value;
@@ -887,12 +887,12 @@ function fetchCatalogPage(page, category, query) {
   if (data.has_more !== undefined && data.has_more !== null) {
     const more = flagOf(data.has_more);
     if (!more.known) {
-      throw new Error("野果剧场分页信息无效，请重试");
+      throw new Error("野果分页信息无效，请重试");
     }
     hasMore = more.value;
   }
   if (hasMore && rows.length === 0) {
-    throw new Error("野果剧场未返回应有的目录页，请重试");
+    throw new Error("野果未返回应有的目录页，请重试");
   }
   const site = siteUrl();
   const items = [];
@@ -900,7 +900,7 @@ function fetchCatalogPage(page, category, query) {
   for (const row of rows) {
     const drama = dramaFromRow(isRecord(row) ? row : {}, site);
     if (seen.has(drama.id)) {
-      throw new Error("野果剧场目录包含重复剧集");
+      throw new Error("野果目录包含重复剧集");
     }
     seen.add(drama.id);
     items.push(drama);
@@ -936,7 +936,7 @@ module.exports = {
     const data = call("/api/home/contentOptions", {});
     const filters = data.video_filter;
     if (!isRecord(filters)) {
-      throw new Error("野果剧场分类数据格式无效");
+      throw new Error("野果分类数据格式无效");
     }
     const categories = [];
     const seen = new Set();
@@ -944,7 +944,7 @@ module.exports = {
       const filter = filters[field];
       const options = isRecord(filter) && Array.isArray(filter.list) ? filter.list : [];
       if (options.length > 300) {
-        throw new Error("野果剧场分类条目过多");
+        throw new Error("野果分类条目过多");
       }
       for (const option of options) {
         const row = isRecord(option) ? option : {};
@@ -955,14 +955,14 @@ module.exports = {
         }
         const id = field + ":" + value;
         if (!validCategory(id) || name === "" || Array.from(name).length > 48 || seen.has(id)) {
-          throw new Error("野果剧场分类数据包含无效或重复条目");
+          throw new Error("野果分类数据包含无效或重复条目");
         }
         seen.add(id);
         categories.push({ id, name });
       }
     }
     if (categories.length === 0) {
-      throw new Error("野果剧场暂未返回分类");
+      throw new Error("野果暂未返回分类");
     }
     return categories;
   },
@@ -977,17 +977,17 @@ module.exports = {
 
   detail(sourceId) {
     if (!numericIdPattern.test(sourceId)) {
-      throw new Error("野果剧场剧集 ID 无效");
+      throw new Error("野果剧集 ID 无效");
     }
     const row = call("/api/playlet/detail", { video_id: sourceId, id: sourceId, episode_id: "0", related_limit: "0" });
     const site = siteUrl();
     const drama = dramaFromRow(row, site);
     if (drama.sourceId !== sourceId) {
-      throw new Error("野果剧场详情与请求剧集不符");
+      throw new Error("野果详情与请求剧集不符");
     }
     const episodes = row.episodes;
     if (!Array.isArray(episodes) || episodes.length > 10000) {
-      throw new Error("野果剧场分集目录格式无效");
+      throw new Error("野果分集目录格式无效");
     }
     const chapters = [];
     const seenIds = new Set();
@@ -1000,7 +1000,7 @@ module.exports = {
       const id = mapString(episode, "id");
       const number = webInteger(episode.sort, 100000);
       if (!numericIdPattern.test(id) || !number.valid || number.value < 1 || seenIds.has(id) || seenNumbers.has(number.value)) {
-        throw new Error("野果剧场分集编号无效或重复，请刷新详情");
+        throw new Error("野果分集编号无效或重复，请刷新详情");
       }
       seenIds.add(id);
       seenNumbers.add(number.value);
@@ -1019,7 +1019,7 @@ module.exports = {
   },
 
   resolveMedia(task) {
-    const failure = "野果剧场播放分集信息无效，请刷新详情";
+    const failure = "野果播放分集信息无效，请刷新详情";
     const dramaId = task.dramaId.trim();
     const separator = dramaId.indexOf(":");
     const sourceId = separator < 0 ? "" : dramaId.slice(separator + 1).trim();
@@ -1029,18 +1029,18 @@ module.exports = {
     }
     const episodeId = task.chapter.id.slice(prefix.length);
     if (!numericIdPattern.test(episodeId)) {
-      throw new Error("野果剧场播放分集 ID 无效");
+      throw new Error("野果播放分集 ID 无效");
     }
     const row = call("/api/playlet/play", { playlet_id: sourceId, video_id: sourceId, episode_id: episodeId });
     if (mapString(row, "playlet_id") !== sourceId || mapString(row, "id") !== episodeId) {
-      throw new Error("野果剧场返回的播放地址与请求分集不符");
+      throw new Error("野果返回的播放地址与请求分集不符");
     }
     if (flagOf(row.is_adv).value) {
-      throw new Error("野果剧场未返回该集正片，请重试");
+      throw new Error("野果未返回该集正片，请重试");
     }
     const number = webInteger(row.episode_sort, 100000);
     if (!number.valid || number.value < 1) {
-      throw new Error("野果剧场播放分集编号无效");
+      throw new Error("野果播放分集编号无效");
     }
     const referer = episodePage(siteUrl(), sourceId, number.value);
     const quality = mediaQuality(mapString(row, "resolution"));
@@ -1063,7 +1063,7 @@ module.exports = {
       options.push(media);
     }
     if (options.length === 0) {
-      throw new Error("野果剧场未提供该集播放地址，请重试或确认站源权限");
+      throw new Error("野果未提供该集播放地址，请重试或确认站源权限");
     }
     const media = Object.assign({}, options[0], { variants: options });
     return host.prepareWebMedia(media, channel);
