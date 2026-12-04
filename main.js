@@ -1,8 +1,45 @@
-const baseUrl = "https://attract.vgbyziuz.cc";
-const transitUrl = "https://ygdj15.com";
-const backupSites = ["https://as.vgbyziuz.cc", "https://anyway.vgbyziuz.cc", "https://analyze.buxefaex.cc"];
-const aliases = ["yeguo", "ygdj7.com", "www.ygdj7.com", "ygdj15.com", "www.ygdj15.com", "analyze.buxefaex.cc", "attract.vgbyziuz.cc", "delta.ygrwdsgt.cc", "yeguodj.com", "www.yeguodj.com"];
-const activeSuffixes = [".buxefaex.cc", ".fzchosdi.cc", ".lwblvxvy.cc", ".vgbyziuz.cc"];
+const baseUrl = "https://4e30ca.mwfygywc.cc";
+const transitUrl = "https://ygdj33.com";
+const backupSites = [
+  "https://3c0d8c.mwfygywc.cc",
+  "https://99bc5b.mwfygywc.cc",
+  "https://a18349.ztjhlfwt.cc",
+  "https://fa8daf.ztjhlfwt.cc",
+  "https://aafcab.ztjhlfwt.cc",
+  "https://analyze.mwfygywc.cc",
+  "https://advice.mwfygywc.cc",
+  "https://analyze.buxefaex.cc"
+];
+const aliases = [
+  "yeguo",
+  "ygdj7.com",
+  "www.ygdj7.com",
+  "ygdj15.com",
+  "www.ygdj15.com",
+  "ygdj33.com",
+  "analyze.buxefaex.cc",
+  "analyze.mwfygywc.cc",
+  "advice.mwfygywc.cc",
+  "4e30ca.mwfygywc.cc",
+  "3c0d8c.mwfygywc.cc",
+  "99bc5b.mwfygywc.cc",
+  "a18349.ztjhlfwt.cc",
+  "fa8daf.ztjhlfwt.cc",
+  "aafcab.ztjhlfwt.cc",
+  "attract.vgbyziuz.cc",
+  "delta.ygrwdsgt.cc",
+  "yeguodj.com",
+  "www.yeguodj.com"
+];
+const activeSuffixes = [
+  ".mwfygywc.cc",
+  ".ztjhlfwt.cc",
+  ".buxefaex.cc",
+  ".fzchosdi.cc",
+  ".lwblvxvy.cc",
+  ".vgbyziuz.cc",
+  ".wgssxzmb.cc"
+];
 const userAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Mobile/15E148 Safari/604.1";
 const filterFields = ["theme", "setting", "background", "time", "recommend"];
 const accessTtlMs = 60 * 60 * 1000;
@@ -343,7 +380,10 @@ function activeSite(raw) {
     return false;
   }
   const hostname = address.hostname.toLowerCase();
-  return hostname === "analyze.buxefaex.cc" || activeSuffixes.some((suffix) => hostname.endsWith(suffix));
+  return hostname === "analyze.buxefaex.cc" ||
+    hostname === "analyze.mwfygywc.cc" ||
+    hostname === "advice.mwfygywc.cc" ||
+    activeSuffixes.some((suffix) => hostname.endsWith(suffix));
 }
 
 function transitDecodedText(body) {
